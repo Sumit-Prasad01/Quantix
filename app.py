@@ -27,8 +27,11 @@ def startup_event():
     Initialize database and vector index on app startup.
     """
 
-    create_database()
-    create_tables()
+    try:
+        create_database()
+        create_tables()
+    except Exception as e:
+        logger.warning(f"Warning: Could not initialize PostgreSQL: {e}")
 
     try:
         create_index(
@@ -56,7 +59,7 @@ app.include_router(
 
 
 app.mount(
-    "static",
+    "/static",
     StaticFiles(directory = "static"),
     name = "static"
 )

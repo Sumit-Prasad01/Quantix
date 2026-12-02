@@ -19,7 +19,7 @@ def get_metrics():
                                 PARTITION BY company, year
                                 ORDER BY created_at DESC
                         ) AS rn
-                    FROM finalcial_metrics
+                    FROM financial_metrics
                 )t
                 WHERE rn = 1
                 ORDER BY COMPANY

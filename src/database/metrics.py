@@ -1,11 +1,10 @@
 from sqlalchemy import text
 
-from database.postgres_sql import get_engine
+from src.database.postgres_sql import get_engine
+from src.utils.logger import logger
 
 
 def get_metrics():
-
-    engine = get_engine()
 
     query = """
                 SELECT *
@@ -21,8 +20,15 @@ def get_metrics():
                 ORDER BY company
             """
 
-    with engine.connect() as connection:
-        result = connection.execute(text(query))
-        rows = [dict(row._mapping) for row in result]
+    try:
+        engine = get_engine()
 
-    return rows
+        with engine.connect() as connection:
+            result = connection.execute(text(query))
+            rows = [dict(row._mapping) for row in result]
+
+        return rows
+
+    except Exception as exc:
+        logger.warning(f"Could not load metrics from PostgreSQL: {exc}")
+        return []

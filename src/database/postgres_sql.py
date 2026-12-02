@@ -24,8 +24,8 @@ def get_engine(database: str | None = None):
     user = settings.POSTGRES_USER
     password = settings.POSTGRES_PASSWORD
 
-    encoded_user = quote(user, safe="")
-    encoded_password = quote(password, safe="")
+    encoded_user = quote(str(user or ""), safe="")
+    encoded_password = quote(str(password or ""), safe="")
 
     connection_string = (
         f"postgresql+psycopg2://"
@@ -55,7 +55,7 @@ def create_database() -> None:
             database="postgres",
             user=user,
             password=password,
-            sslmode="require",
+            sslmode=settings.POSTGRES_SSLMODE,
         )
 
         conn.autocommit = True

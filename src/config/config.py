@@ -25,6 +25,7 @@ class Settings:
     POSTGRES_PORT = os.getenv("POSTGRES_PORT")
     POSTGRES_USER = os.getenv("POSTGRES_USER")
     POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+    POSTGRES_SSLMODE = os.getenv("POSTGRES_SSLMODE", "prefer")
 
 
 settings = Settings()

@@ -39,7 +39,7 @@ class AzureAISearchVectorStore:
         documents = []
 
         for chunk in chunks:
-            vector = embeddings.embed_query(chunk.page_copntent)
+            vector = embeddings.embed_query(chunk.page_content)
 
             documents.append(
                 {

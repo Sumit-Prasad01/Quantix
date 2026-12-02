@@ -7,7 +7,7 @@ from openai import vector_stores
 from src.config.config import settings
 from src.database.save_metrics import save_metrics
 from src.ingestion.pdf_to_markdown import PdfToMarkdownConverter
-from src.ingestion.semantic_chunker import chunk_markdown, markdown_file
+from src.ingestion.semantic_chunker import chunk_markdown
 from src.rag.kpi_extractor_rag import extract_financial_metrics
 from src.utils.logger import logger
 from src.vectorstore.azure_ai_search import AzureAISearchVectorStore, Retriver
